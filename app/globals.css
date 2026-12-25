@@ -1,8 +1,24 @@
 @import "tailwindcss";
 
+@theme {
+  --color-paper: #fbf6ec;
+  --color-card: #fffdf7;
+  --color-ink: #322b3f;
+  --color-muted: #746c82;
+  --color-blush: #f8d9e2;
+  --color-coral: #e98e9e;
+  --color-lilac: #e7dff8;
+  --color-plum: #a893d6;
+  --color-mint: #d7ebdd;
+  --color-sage: #8fb996;
+  --color-butter: #f8ebb8;
+  --color-babyblue: #d9e9f6;
+  --color-peach: #fbdcc8;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fbf6ec;
+  --foreground: #322b3f;
 }
 
 @theme inline {
@@ -12,34 +28,173 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+button:not(:disabled),
+[role="button"],
+select,
+summary,
+input[type="checkbox"],
+input[type="file"] {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+::selection {
+  background: #f8d9e2;
+  color: #322b3f;
 }
 
 /* Custom Scrollbar */
 .customScrollbar::-webkit-scrollbar {
-  height: 8px; /* Untuk horizontal scrollbar */
-  width: 8px;  /* Untuk vertical scrollbar */
+  height: 8px;
+  width: 8px;
 }
 
 .customScrollbar::-webkit-scrollbar-track {
-  background: transparent; /* Biar nggak kelihatan */
+  background: transparent;
 }
 
 .customScrollbar::-webkit-scrollbar-thumb {
-  background: rgba(100, 100, 100, 0.5); /* Warna thumb dengan transparansi */
-  border-radius: 10px;
+  background: rgba(50, 43, 63, 0.22);
+  border-radius: 999px;
 }
 
 .customScrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 100, 100, 0.7); /* Saat hover, jadi lebih kelihatan */
+  background: rgba(50, 43, 63, 0.38);
+}
+
+/* Soft neo-brutalism helpers */
+@layer components {
+  .brutal-card {
+    border: 2px solid var(--color-ink);
+    box-shadow: 5px 5px 0 0 var(--color-ink);
+  }
+
+  .brutal-card-sm {
+    border: 2px solid var(--color-ink);
+    box-shadow: 3px 3px 0 0 var(--color-ink);
+  }
+
+  .brutal-btn {
+    border: 2px solid var(--color-ink);
+    box-shadow: 3px 3px 0 0 var(--color-ink);
+    transition:
+      transform 0.16s ease,
+      box-shadow 0.16s ease,
+      background-color 0.16s ease,
+      color 0.16s ease;
+  }
+
+  .brutal-btn:hover:not(:disabled) {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 0 var(--color-ink);
+  }
+
+  .brutal-btn:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 0 var(--color-ink);
+  }
+
+  .brutal-btn:disabled {
+    opacity: 0.45;
+    box-shadow: 2px 2px 0 0 var(--color-ink);
+  }
+
+  .brutal-push:hover:not(:disabled) {
+    transform: translate(-2px, -2px);
+  }
+
+  .brutal-push:active:not(:disabled) {
+    transform: translate(1px, 1px);
+  }
+
+  /* Paper texture */
+  .paper-dots {
+    background-image: radial-gradient(rgba(50, 43, 63, 0.1) 1px, transparent 1.3px);
+    background-size: 22px 22px;
+  }
+
+  .bg-squiggle-lines {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(50, 43, 63, 0.045) 0px,
+      rgba(50, 43, 63, 0.045) 2px,
+      transparent 2px,
+      transparent 12px
+    );
+  }
+
+  /* Washi tape strip */
+  .washi-tape {
+    background:
+      repeating-linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.45) 0px,
+        rgba(255, 255, 255, 0.45) 6px,
+        transparent 6px,
+        transparent 12px
+      ),
+      var(--tape-color, #f8d9e2);
+    border-left: 1px dashed rgba(50, 43, 63, 0.25);
+    border-right: 1px dashed rgba(50, 43, 63, 0.25);
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.94) translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-pop {
+  animation: pop-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+.animate-wiggle {
+  animation: wiggle 5s ease-in-out infinite;
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--doodle-rotate, 0deg));
+  }
+  50% {
+    transform: translateY(-7px) rotate(var(--doodle-rotate, 0deg));
+  }
+}
+
+.animate-float-soft {
+  animation: float-soft 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pop,
+  .animate-wiggle,
+  .animate-float-soft {
+    animation: none;
+  }
 }
