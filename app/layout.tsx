@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Snap & Edit — PhotoBooth Online",
   description:
-    "Photobooth aesthetic langsung di browser: auto sesi, 16 filter, 16 frame, dekorasi SVG, sticker sendiri, lalu share hasilnya.",
+    "Photobooth aesthetic langsung di browser: preset vibe Gen Z, 11 filter film, 9 template (Korea 4-cut, Polaroid, Koran, Magazine, Photo Dump), sticker pack, caption custom, export 9:16 Story, lalu share atau copy hasilnya.",
 };
 
 export const viewport = {

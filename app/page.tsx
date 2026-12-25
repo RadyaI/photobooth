@@ -1,4 +1,4 @@
-import PhotoBooth from "@/components/photoboth";
+import PhotoBooth from "@/components/photobooth";
 import { Sparkle, StarDoodle, Squiggle, Zigzag, Swirl } from "@/components/doodles";
 
 export default function Home() {
